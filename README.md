@@ -75,7 +75,7 @@ Clone the Subxt-myclient-falcon repo and run the commands. There are two branche
 This client can create accounts using a seed, submit balance transfer transactions, measure various performance parameters like time to inclusion in a block, time to finalisation, signing time, extrinsic size and weight. This client also writes results to CSV for later analysis.
 
 - **Clone the repo:**
-git clone https://github.com/singhraman84/subxt-myclient-falcon
+git clone https://github.com/singhraman84/subxt-myclient-blockstat
 
 Three files: solochain_metadata.scale, chain.rs and chain_readable.rs are running node-specific and should be replaced by newly created files for your specific running node.
 
@@ -96,7 +96,19 @@ _rustfmt src/chain_readable.rs_
 cargo build --release
 
 - **Run the client:**
-cargo run
+First, generate the load. The load_generator.rs can generate transactions. The number of transactions can be provided by changing the value of the num_transactions variable. This code can use all available signers as given below: 
+_cargo run --bin load_generator sr_
+_cargo run --bin load_generator ecdsa_
+_cargo run --bin load_generator falcon512_
+_cargo run --bin load_generator falcon1024_
+
+Once one of the above instructions runs, the code will display the nearby block numbers where these transactions are stored in the blockchain. Go to the web browser and identify the correct block numbers by looking at the number of extrinscis saved in various blocks. Once the correct block numbers are identified, block_stat.rs can display the number of transactions and the block size in bytes, along with related statistics.  
+
+_cargo run ---bin block_stat >start_block_number> <end_block_number>_
+
+For example:
+
+_cargo run ---bin block_stat 440 486_
 
 This will use the modified subxt library (from my GitHub repo) and submit extrisnsics signed using ser25519, ecdsa, Falcon 512 and Falcon 1024 DSA and submit them to the running solochain. 
 
