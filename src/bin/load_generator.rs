@@ -45,7 +45,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     
 // 2. Getting started, number of transactions to be tested, Create Alice's account so that ranfomly generated accounts can be funded from this account
 
-    let num_transactions = 20;   //Number of transactions to be tested
+    let num_transactions = 5;   //Number of transactions to be tested, change this number as per the load factor you wabt to generate
     
     let alice = Sr25519Keypair::from_uri(&SecretUri::from_str("//Alice")?)?;
     let alice_account: AccountId32 = alice.public_key().into();
@@ -97,11 +97,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
 		}
 		
 		// Computing time taken to transfer amounts and print Blocchain's block detail to identify where all transfer information is stored 
+		// The transactions stored are near to these block numbers and may not be exact (however offset by 3 to keep as near as possible), need to find exact block numbers from web browser client
 		let duration = start.elapsed();
                 println!("Time taken (seconds) to run {} transfers: {:?}", num_transactions, duration.as_secs_f64());
 		let block_end = api.blocks().at_latest().await?;
   		let header_end = block_end.header();
-		println!("The transactions under investigation occured between block number {} to block number {}", header_start.number, header_end.number);
+		println!("The transactions under investigation occurred between block number {} to block number {}", header_start.number+3, header_end.number+3);
 		println!("And the block hashes of start and end blocks are {} and {}", hex::encode(block_start.hash().as_ref()), hex::encode(block_end.hash().as_ref()));
         }
         "ecdsa" => {
@@ -147,11 +148,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
 		}
 		
 		// Computing time taken to transfer amounts and print Blocchain's block detail to identify where all transfer information is stored 
+		// The transactions stored are near to these block numbers and may not be exact (however offset by 3 to keep as near as possible), need to find exact block numbers from web browser client
 		let duration = start.elapsed();
                 println!("Time taken (seconds) to run {} transfers: {:?}", num_transactions, duration.as_secs_f64());
 	        let block_end = api.blocks().at_latest().await?;
   		let header_end = block_end.header();
-		println!("The transactions under investigation occured between block number {} to block number {}", header_start.number, header_end.number);
+		println!("The transactions under investigation occured between block number {} to block number {}", header_start.number+3, header_end.number+3);
 		println!("And the block hashes of start and end blocks are {} and {}", hex::encode(block_start.hash().as_ref()), hex::encode(block_end.hash().as_ref()));	   	
         }
         "falcon512" => {
@@ -200,11 +202,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
 		}
 		
 		// Computing time taken to transfer amounts and print Blocchain's block detail to identify where all transfer information is stored 
+		// The transactions stored are near to these block numbers and may not be exact (however offset by 3 to keep as near as possible), need to find exact block numbers from web browser client
 		let duration = start.elapsed();
                 println!("Time taken (seconds) to run {} transfers: {:?}", num_transactions, duration.as_secs_f64());
 		let block_end = api.blocks().at_latest().await?;
   		let header_end = block_end.header();
-		println!("The transactions under investigation occured between block number {} to block number {}", header_start.number, header_end.number);
+		println!("The transactions under investigation occured between block number {} to block number {}", header_start.number+3, header_end.number+3);
 		println!("And the block hashes of start and end blocks are {} and {}", hex::encode(block_start.hash().as_ref()), hex::encode(block_end.hash().as_ref()));  
  
         }
@@ -254,12 +257,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
 		}
 		
 		// Computing time taken to transfer amounts and print Blocchain's block detail to identify where all transfer information is stored 
-		// The transactions stored are near to these block numbers and not exact, need to find exact block numbers from web browser client
+		// The transactions stored are near to these block numbers and may not be exact (however offset by 3 to keep as near as possible), need to find exact block numbers from web browser client
 		let duration = start.elapsed();
                 println!("Time taken (seconds) to run {} transfers: {:?}", num_transactions, duration.as_secs_f64());
 		let block_end = api.blocks().at_latest().await?;
   		let header_end = block_end.header();
-		println!("The transactions under investigation occured between block number (not exact but near to these) {} to block number {}", header_start.number, header_end.number);
+		println!("The transactions under investigation occurred between block number (may not be exact but very near to these) {} to block number {}", header_start.number+3, header_end.number+3);
 		println!("And the block hashes of start and end blocks are {} and {}", hex::encode(block_start.hash().as_ref()), hex::encode(block_end.hash().as_ref())); 
         }
         _ => eprintln!("Invalid choice: {}", choice),
