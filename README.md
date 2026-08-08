@@ -111,15 +111,15 @@ _cargo run --bin load_generator falcon1024_
 
 Once one of the above instructions runs, the code will display the nearby block numbers where these transactions are stored in the blockchain. Go to the web browser and identify the correct block numbers by looking at the number of extrinscis saved in various blocks. Once the correct block numbers are identified, block_stat.rs can display the number of transactions and the block size in bytes, along with related statistics.  
 
-_cargo run ---bin block_stat -- <start_block_number> <end_block_number>_
+_cargo run --bin block_stat -- <start_block_number> <end_block_number>_
 
 For example:
 
-_cargo run ---bin block_stat -- 440 486_
+_cargo run --bin block_stat -- 440 486_
 
 For running statistics of blocks being generated on the chain, in a separate terminal, keep running:
 
-_cargo run ---bin block_running_stat_
+_cargo run --bin block_running_stat_
 
 This will use the modified subxt library (from my GitHub repo) and submit extrisnsics signed using ser25519, ecdsa, Falcon 512 and Falcon 1024 DSA and submit them to the running solochain. 
 
