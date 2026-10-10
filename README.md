@@ -72,7 +72,7 @@ Also, because we have made changes in sp-core, we will need to tell the UI how t
 
 
 **Step 3: Run the experiments using the custom Subxt client**
-Clone the Subxt-myclient-falcon repo and run the commands. There are two branches: the master branch is a normal branch that generates blocks as per standard Substrate configuration, like 6-second block finalisation. The other branch is Falcon-instant, which generates blocks instantly. This instant block generation avoids network latency and other delays and is hence preferred for benchmarking. So, it is advised to run the node using the Falcon-instant branch. 
+Clone the Subxt-myclient-falcon repo and run the commands. There are two branches: the master branch is a normal branch that generates blocks as per standard Substrate configuration, like 6-second block finalisation. The other branch is Falcon-instant, which generates blocks instantly. This instant block generation avoids network latency and other delays and is hence preferred for benchmarking. So, it is advised to run the node using the Falcon-instant branch for benchmarking but normal mode (finalise block every 6 seconds) for real-life node behaviour measurements. 
 
 This client can create accounts using a seed, submit balance transfer transactions, measure various performance parameters like time to inclusion in a block, time to finalisation, signing time, extrinsic size and weight. This client also writes results to CSV for later analysis.
 
