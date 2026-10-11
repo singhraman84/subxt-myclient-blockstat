@@ -123,7 +123,7 @@ _cargo run --release --bin load_generator ecdsa_
 
 _cargo run --release --bin load_generator slh-sha2-128s_
 
-The following variants of SLH-DSA are integrated: sha2_128s, sha2_128f, sha2_192s, sha2_192f, sha2_256s, sha2_256f, shake_128s, shake_128f, shake_192s, shake_192f, shake_256s and shake_256f. Replace the variant name in the above command as CLI arguement to selcet the SLH-DSA variant. 
+The following variants of SLH-DSA are integrated: slh-sha2-128s, slh-sha2-128f, slh-sha2-192s, slh-sha2-192f, slh-sha2-256s, slh-sha2-256f, slh-shake-128s, slh-shake-128f, slh-shake-192s, slh-shake-192f, slh-shake-256s and slh-shake-256f. Replace the variant name in the above command as CLI arguement to selcet the SLH-DSA variant. 
 
 
 Once one of the above instructions runs, the code will display the nearby block numbers where these transactions are stored in the blockchain. Go to the web browser and identify the correct block numbers by looking at the number of extrinscis saved in various blocks. Once the correct block numbers are identified, block_stat.rs can display the number of transactions and the block size in bytes, along with related statistics.  
