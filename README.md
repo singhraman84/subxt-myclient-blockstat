@@ -9,6 +9,9 @@ The third component is the Subxt library, which is a Rust library for interactin
 
 Subxt-myclient-slhdsa/Subxt-myclient-blockstat --------------> Subxt -------------> polkadot-sdk-solochain-template-slhdsa ------------> Polkadot-sdk-slhdsa (branch = main)
 
+** Branches:**
+- main: With Falcon (FN-DSA) 
+- Subxt-myclient-blockstat-slhdsa: With Sphincs+ (all 12 variants of SLH-DSA)
 
 ## Experiment Summary and How to Run
 
