@@ -21,9 +21,9 @@ sp-keyring = { version = "32.0.0" }
 
 
 #Subxt library dependencies
-subxt = { git = "https://github.com/singhraman84/subxt", branch = "master" }
-subxt-signer = { git = "https://github.com/singhraman84/subxt", branch = "master" }
-subxt-core = { git = "https://github.com/singhraman84/subxt", branch = "master" }
+subxt = { git = "https://github.com/singhraman84/subxt", branch = "main" }
+subxt-signer = { git = "https://github.com/singhraman84/subxt", branch = "main" }
+subxt-core = { git = "https://github.com/singhraman84/subxt", branch = "main" }
 
 
 sp-runtime = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "falcon", features = ["std"] }
