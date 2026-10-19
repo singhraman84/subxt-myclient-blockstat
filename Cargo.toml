@@ -1,0 +1,65 @@
+[package]
+name = "subxt-myclient-blockstat"
+version = "0.1.0"
+edition = "2024"
+Author = "Raman Singh"
+Email = "Raman.Singh@ieee.org, Raman.Singh@uws.ac.uk"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+hex = "0.4"
+rand = "0.8"
+
+
+frame-metadata = "16"
+parity-scale-codec = { version = "3", features = ["derive"] }
+blake2 = "0.10"
+futures = "0.3"
+#sp-core = { version = "32.0.0" }
+sp-keyring = { version = "32.0.0" }
+
+
+#Subxt library dependencies
+#Use these dependencies for ML-DSA-44
+#sp-runtime = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-44", features = ["std"] }
+#sp-core = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-44", features = ["std"] }
+#sp-externalities = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-44", features = ["std"] }
+
+#subxt        = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-44" }
+#subxt-core   = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-44" }
+#subxt-signer = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-44" }
+
+
+
+#Subxt library dependencies
+#Use these dependencies for ML-DSA-65
+#sp-runtime = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-65", features = ["std"] }
+#sp-core = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-65", features = ["std"] }
+#sp-externalities = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium-ml-dsa-65", features = ["std"] }
+
+
+#subxt        = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-65" }
+#subxt-core   = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-65" }
+#subxt-signer = { git = "https://github.com/bsaviozz/subxt", branch = "dilithium-ml-dsa-65" }
+
+
+#Subxt library dependencies
+#Use these dependencies for ML-DSA-87
+#sp-runtime = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium", features = ["std"] }
+#sp-core = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium", features = ["std"] }
+#sp-externalities = { git = "https://github.com/singhraman84/polkadot-sdk.git", branch = "dilithium", features = ["std"] }
+
+
+#subxt        = { git = "https://github.com/singhraman84/subxt", branch = "main" }
+#subxt-core   = { git = "https://github.com/singhraman84/subxt", branch = "main" }
+#subxt-signer = { git = "https://github.com/singhraman84/subxt", branch = "main" }
+
+
+sp-runtime = { path = "../polkadot-sdk/substrate/primitives/runtime", features = ["std"] }
+sp-core = { path = "../polkadot-sdk/substrate/primitives/core", features = ["std"] }
+sp-externalities = { path = "../polkadot-sdk/substrate/primitives/externalities", features = ["std"] }
+
+subxt        = { path = "../subxt/subxt" }
+subxt-core   = { path = "../subxt/core" }
+subxt-signer = { path = "../subxt/signer" }
